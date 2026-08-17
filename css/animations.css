@@ -1,0 +1,366 @@
+/* ==========================================================================
+   BOTANICA — animations.css
+   All keyframes, animation utility classes and motion helpers.
+   Respects `prefers-reduced-motion` at the bottom of the file.
+   ========================================================================== */
+
+/* ────────────────────────── KEYFRAMES ────────────────────────── */
+
+/* Gentle up/down floating (hero leaves, badges, pot) */
+@keyframes floatLeaf {
+  0%, 100% { transform: translateY(0) rotate(0deg); }
+  25%      { transform: translateY(-14px) rotate(4deg); }
+  50%      { transform: translateY(-4px) rotate(-3deg); }
+  75%      { transform: translateY(-18px) rotate(2deg); }
+}
+
+/* SVG stem path drawing (loader) */
+@keyframes growStem {
+  from { stroke-dashoffset: 320; }
+  to   { stroke-dashoffset: 0; }
+}
+
+/* Leaf scale + rotate appearance (loader leaves) */
+@keyframes unfurlLeaf {
+  0%   { transform: scale(0) rotate(-60deg); opacity: 0; }
+  60%  { transform: scale(1.15) rotate(8deg); opacity: 1; }
+  100% { transform: scale(1) rotate(0deg); opacity: 1; }
+}
+
+/* Shine sweep across buttons / cards */
+@keyframes shimmer {
+  0%   { transform: translateX(-150%) skewX(-20deg); }
+  100% { transform: translateX(250%) skewX(-20deg); }
+}
+
+/* Expanding circle on button click */
+@keyframes ripple {
+  from { transform: scale(0); opacity: 0.6; }
+  to   { transform: scale(4); opacity: 0; }
+}
+
+/* Element slides up + fades in */
+@keyframes slideUpFade {
+  from { opacity: 0; transform: translateY(40px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* Bouncing scroll-down indicator */
+@keyframes bounceDown {
+  0%, 100% { transform: translateY(0); }
+  50%      { transform: translateY(10px); }
+}
+
+/* Typewriter caret + width growth (used with JS steps) */
+@keyframes typewriter {
+  from { width: 0; }
+  to   { width: 100%; }
+}
+
+@keyframes caretBlink {
+  0%, 100% { border-color: currentColor; }
+  50%      { border-color: transparent; }
+}
+
+/* Gentle scale pulse (sale badges, live dot) */
+@keyframes pulse {
+  0%, 100% { transform: scale(1); }
+  50%      { transform: scale(1.08); }
+}
+
+/* Slow 360° rotation (decorative shapes, loader ring) */
+@keyframes spinSlow {
+  from { transform: rotate(0deg); }
+  to   { transform: rotate(360deg); }
+}
+
+/* Particles / leaves falling from the top */
+@keyframes particleFall {
+  0%   { transform: translateY(-10vh) rotate(0deg); opacity: 0; }
+  10%  { opacity: 0.9; }
+  90%  { opacity: 0.9; }
+  100% { transform: translateY(110vh) rotate(360deg); opacity: 0; }
+}
+
+/* Heading underline draws from the left */
+@keyframes drawUnderline {
+  from { width: 0; }
+  to   { width: 100%; }
+}
+
+/* Progress bar / care level fills left → right */
+@keyframes fillBar {
+  from { width: 0; }
+  to   { width: var(--fill, 100%); }
+}
+
+/* Number counting is JS-driven; this gives a soft pop at the end */
+@keyframes countUp {
+  0%   { transform: scale(1); }
+  50%  { transform: scale(1.12); color: var(--accent); }
+  100% { transform: scale(1); }
+}
+
+/* 3D card tilt (used with JS mousemove transform) */
+@keyframes tiltCard {
+  from { transform: perspective(900px) rotateX(0) rotateY(0); }
+  to   { transform: perspective(900px) rotateX(var(--tiltX, 0deg)) rotateY(var(--tiltY, 0deg)); }
+}
+
+/* Item flying to the cart (position is set inline by JS) */
+@keyframes flyToCart {
+  0%   { transform: translate(0, 0) scale(1); opacity: 1; }
+  100% { transform: translate(var(--flyX, 0), var(--flyY, 0)) scale(0.05); opacity: 0; }
+}
+
+/* Full-page green wipe transition */
+@keyframes pageWipeIn {
+  0%   { transform: scaleY(0); transform-origin: bottom; }
+  100% { transform: scaleY(1); transform-origin: bottom; }
+}
+@keyframes pageWipeOut {
+  0%   { transform: scaleY(1); transform-origin: top; }
+  100% { transform: scaleY(0); transform-origin: top; }
+}
+
+/* Wave motion for decorative leaf shapes */
+@keyframes leafWave {
+  0%, 100% { transform: rotate(-6deg) translateY(0); }
+  50%      { transform: rotate(6deg) translateY(-8px); }
+}
+
+/* Background gradient movement */
+@keyframes gradientShift {
+  0%   { background-position: 0% 50%; }
+  50%  { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+/* Cart badge pop when the count changes */
+@keyframes badgePop {
+  0%   { transform: scale(1); }
+  40%  { transform: scale(1.5); }
+  100% { transform: scale(1); }
+}
+
+/* Toast slide in */
+@keyframes toastIn {
+  from { transform: translateY(24px) scale(0.95); opacity: 0; }
+  to   { transform: translateY(0) scale(1); opacity: 1; }
+}
+
+/* Drawer slide from right */
+@keyframes drawerIn {
+  from { transform: translateX(100%); }
+  to   { transform: translateX(0); }
+}
+
+/* Modal slide up */
+@keyframes modalIn {
+  from { transform: translateY(48px) scale(0.96); opacity: 0; }
+  to   { transform: translateY(0) scale(1); opacity: 1; }
+}
+
+/* Marquee scroll */
+@keyframes marqueeScroll {
+  from { transform: translateX(0); }
+  to   { transform: translateX(-50%); }
+}
+
+/* Light beam sweep (light guide section) */
+@keyframes beamSweep {
+  0%, 100% { opacity: 0.25; transform: translateX(-30%); }
+  50%      { opacity: 0.7; transform: translateX(30%); }
+}
+
+/* ────────────────────────── UTILITY CLASSES ────────────────────────── */
+
+.anim-float      { animation: floatLeaf 6s ease-in-out infinite; }
+.anim-float-slow { animation: floatLeaf 9s ease-in-out infinite; }
+.anim-pulse      { animation: pulse 2.2s ease-in-out infinite; }
+.anim-spin-slow  { animation: spinSlow 14s linear infinite; }
+.anim-leaf-wave  { animation: leafWave 5s ease-in-out infinite; }
+
+/* Shine sweep overlay (add a child .shine) */
+.shine {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  border-radius: inherit;
+  pointer-events: none;
+}
+.shine::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 45%;
+  height: 100%;
+  background: linear-gradient(120deg, transparent, rgba(255, 255, 255, 0.55), transparent);
+  animation: shimmer 3.2s ease-in-out infinite;
+}
+
+/* Scroll-reveal base state (JS toggles `.visible`) */
+.reveal {
+  opacity: 0;
+  transform: translateY(46px);
+  transition: opacity 0.8s cubic-bezier(0.22, 1, 0.36, 1), transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: opacity, transform;
+}
+.reveal.from-left  { transform: translateX(-60px); }
+.reveal.from-right { transform: translateX(60px); }
+.reveal.from-bottom{ transform: translateY(60px); }
+.reveal.zoom-in    { transform: scale(0.85); }
+.reveal.visible    { opacity: 1; transform: translate(0, 0) scale(1); }
+
+/* Stagger delays (applied by JS or inline style) */
+.delay-1 { transition-delay: 0.10s; }
+.delay-2 { transition-delay: 0.20s; }
+.delay-3 { transition-delay: 0.30s; }
+.delay-4 { transition-delay: 0.40s; }
+.delay-5 { transition-delay: 0.50s; }
+
+/* Typewriter base */
+.typewriter {
+  display: inline-block;
+  overflow: hidden;
+  white-space: nowrap;
+  border-right: 2px solid var(--accent);
+  animation: caretBlink 0.8s step-end infinite;
+  max-width: 100%;
+}
+
+/* Marquee track */
+.marquee-track {
+  display: flex;
+  width: max-content;
+  animation: marqueeScroll var(--marquee-speed, 30s) linear infinite;
+}
+.marquee:hover .marquee-track { animation-play-state: paused; }
+
+/* Button spinner + success checkmark */
+.spinner {
+  width: 18px; height: 18px; display: inline-block; border-radius: 50%;
+  border: 2.5px solid rgba(255, 255, 255, 0.45); border-top-color: #fff;
+  animation: spinSlow 0.7s linear infinite; vertical-align: -3px;
+}
+.spinner.dark { border-color: rgba(45, 80, 22, 0.25); border-top-color: var(--primary); }
+
+@keyframes checkPop {
+  0%   { transform: scale(0) rotate(-40deg); }
+  60%  { transform: scale(1.25) rotate(6deg); }
+  100% { transform: scale(1) rotate(0); }
+}
+.check-pop { display: inline-block; color: #d5f5c9; animation: checkPop 0.5s var(--ease); }
+
+/* Water droplet wobble on plant-card hover */
+.drop-chip { display: inline-block; }
+@keyframes dropletDrop {
+  0%, 100% { transform: translateY(0); }
+  50%      { transform: translateY(3px); }
+}
+.plant-card:hover .drop-chip { animation: dropletDrop 1s ease-in-out infinite; }
+
+/* ── AESTHETIC LAYER: aurora blobs, gradient text, glows ────── */
+
+/* Slow-drifting aurora background blobs */
+@keyframes auroraDrift1 {
+  0%, 100% { transform: translate(0, 0) scale(1); }
+  33%      { transform: translate(9%, 7%) scale(1.12); }
+  66%      { transform: translate(-5%, 11%) scale(0.94); }
+}
+@keyframes auroraDrift2 {
+  0%, 100% { transform: translate(0, 0) scale(1); }
+  40%      { transform: translate(-11%, -8%) scale(1.16); }
+  70%      { transform: translate(7%, -4%) scale(0.9); }
+}
+@keyframes auroraDrift3 {
+  0%, 100% { transform: translate(0, 0) scale(1); }
+  50%      { transform: translate(8%, -10%) scale(1.2); }
+}
+
+/* Breathing glow on hovered CTAs */
+@keyframes glowPulse {
+  0%, 100% { box-shadow: 0 18px 40px rgba(45, 80, 22, 0.28); }
+  50%      { box-shadow: 0 18px 58px rgba(124, 179, 66, 0.55); }
+}
+@keyframes glowAmber {
+  0%, 100% { box-shadow: 0 12px 30px rgba(249, 168, 37, 0.35); }
+  50%      { box-shadow: 0 12px 48px rgba(249, 168, 37, 0.6); }
+}
+
+/* Flowing gradient text */
+@keyframes gradientText {
+  0%, 100% { background-position: 0% 50%; }
+  50%      { background-position: 100% 50%; }
+}
+
+/* Light streak sweeping across card media on hover */
+@keyframes cardStreak {
+  0%   { transform: translateX(-130%) skewX(-18deg); }
+  100% { transform: translateX(240%) skewX(-18deg); }
+}
+
+/* Divider leaf gentle sway */
+@keyframes dividerSway {
+  0%, 100% { transform: rotate(-8deg) translateY(0); }
+  50%      { transform: rotate(8deg) translateY(-3px); }
+}
+
+/* ── Utility classes ────────────────────────────────────────── */
+.text-gradient {
+  display: inline-block;
+  background: linear-gradient(100deg, var(--secondary) 10%, var(--accent) 45%, var(--secondary) 80%);
+  background-size: 200% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: gradientText 5s linear infinite;
+}
+
+/* Blur-and-rise reveal (combined with .reveal in scroll-effects.js) */
+.reveal-blur {
+  filter: blur(14px);
+  transition: opacity 0.9s var(--ease), transform 0.9s var(--ease), filter 0.9s var(--ease);
+}
+.reveal-blur.visible { filter: blur(0); }
+
+/* Shake — invalid form inputs */
+@keyframes shakeX {
+  0%, 100% { transform: translateX(0); }
+  20% { transform: translateX(-7px); }
+  40% { transform: translateX(7px); }
+  60% { transform: translateX(-5px); }
+  80% { transform: translateX(5px); }
+}
+
+/* Drawer/cart item entrance */
+@keyframes itemIn {
+  from { opacity: 0; transform: translateX(26px); }
+  to   { opacity: 1; transform: translateX(0); }
+}
+
+/* Word-by-word section-title reveal (word spans added by scroll-effects.js) */
+.section-title .draw-underline .w {
+  display: inline-block;
+  opacity: 0;
+  transform: translateY(0.55em) rotate(4deg);
+  transition: opacity 0.5s var(--ease), transform 0.5s var(--ease);
+  will-change: transform, opacity;
+}
+.section-title.in-view .draw-underline .w { opacity: 1; transform: translateY(0) rotate(0); }
+
+/* ──────────────── REDUCED MOTION ACCESSIBILITY ──────────────── */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+  .reveal { opacity: 1 !important; transform: none !important; }
+  .marquee-track { animation: none !important; }
+  .section-title .draw-underline .w { opacity: 1 !important; transform: none !important; }
+}

@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Your Cart — BOTANICA</title>
+  <meta name="description" content="Review your BOTANICA cart, apply promo codes and check out.">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🌿</text></svg>">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,700;0,800;1,600&family=Poppins:wght@300;400;500;600;700&family=Dancing+Script:wght@500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/animations.css">
+  <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body data-page="cart">
+
+  <div class="bg-grid" aria-hidden="true"></div>
+  <div class="bg-leaves" id="bgLeaves" aria-hidden="true"></div>
+
+  <div class="loader" id="loader" aria-hidden="true">
+    <svg class="loader-plant" viewBox="0 0 120 160" fill="none">
+      <path class="stem" d="M60 150 C60 122 60 92 60 55" stroke="#7CB342" stroke-width="5" stroke-linecap="round"/>
+      <path class="leaf leaf-1" d="M60 55 C60 30 80 22 95 30 C78 38 70 48 60 55 Z" fill="#2D5016"/>
+      <path class="leaf leaf-2" d="M60 55 C60 30 40 22 25 30 C42 38 50 48 60 55 Z" fill="#7CB342"/>
+      <path class="leaf leaf-3" d="M60 92 C60 76 40 68 28 76 C44 84 52 90 60 92 Z" fill="#4c7a24"/>
+    </svg>
+    <div class="loader-text">growing your garden…</div>
+  </div>
+  <div class="page-wipe" id="pageWipe" aria-hidden="true"></div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <!-- ── NAVBAR ─────────────────────────────────────────────── -->
+  <header class="navbar" id="navbar">
+    <div class="container nav-inner">
+      <a href="index.html" class="brand" aria-label="BOTANICA home">
+        <span class="brand-leaf"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6.05 8.05c-2.73 2.73-2.73 7.15 0 9.88C7.42 19.3 9.21 20 11 20s3.58-.7 4.95-2.07C19.43 14.47 20 4 20 4S9.53 4.57 6.05 8.05zm8.49 8.49c-.95.94-2.2 1.46-3.54 1.46-.89 0-1.73-.25-2.48-.68.92-2.88 2.62-5.41 4.88-7.32-2.63 1.36-4.84 3.46-6.37 6-1.48-1.96-1.35-4.75.44-6.54C9.21 7.72 14.04 6.65 17.8 6.2c-.45 3.76-1.52 8.59-3.26 10.34z"/></svg></span>
+        <span class="brand-name">BOTANICA<span class="brand-tag">indoor plant shop</span></span>
+      </a>
+      <nav class="nav-links" id="navLinks">
+        <a href="index.html" class="nav-link">Home</a>
+        <a href="shop.html" class="nav-link">Shop</a>
+        <a href="about.html" class="nav-link">About</a>
+        <a href="contact.html" class="nav-link">Contact</a>
+      </nav>
+      <div class="nav-actions">
+        <button class="icon-btn search-toggle" id="searchToggle" aria-label="Search">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg>
+        </button>
+        <a href="#" class="icon-btn" id="wishlistBtn" aria-label="Wishlist">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.6l-1-1a5.5 5.5 0 0 0-7.8 7.8l1 1L12 21.2l7.8-7.8 1-1a5.5 5.5 0 0 0 0-7.8z"/></svg>
+          <span class="badge" id="wishlistCount">0</span>
+        </a>
+        <button class="icon-btn" id="cartOpen" aria-label="Open cart">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><path d="M3 6h18"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+          <span class="badge" id="cartCount">0</span>
+        </button>
+        <button class="hamburger" id="hamburger" aria-label="Menu"><span></span><span></span><span></span></button>
+      </div>
+    </div>
+    <div class="search-panel" id="searchPanel">
+      <div class="container search-panel-inner">
+        <svg class="search-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg>
+        <input type="text" id="searchInput" placeholder="Search plants, categories, care levels…" autocomplete="off">
+        <div class="search-suggestions" id="searchSuggestions"></div>
+      </div>
+    </div>
+    <div class="wishlist-panel" id="wishlistPanel" aria-label="Wishlist items"></div>
+  </header>
+
+  <main>
+    <section class="page-hero">
+      <div class="container">
+        <h1>Your Cart</h1>
+        <nav class="breadcrumb"><a href="index.html">Home</a><span class="sep">›</span><span>Cart</span></nav>
+      </div>
+    </section>
+
+    <section class="container">
+      <!-- ── EMPTY STATE ────────────────────────────────────── -->
+      <div class="empty-cart" id="emptyCart">
+        <svg viewBox="0 0 200 200" fill="none" aria-hidden="true">
+          <path d="M100 120 C100 95 100 70 100 48" stroke="#7CB342" stroke-width="6" stroke-linecap="round"/>
+          <path d="M100 48 C100 22 124 12 142 22 C121 31 112 43 100 48 Z" fill="#2D5016"/>
+          <path d="M100 48 C100 22 76 12 58 22 C79 31 88 43 100 48 Z" fill="#7CB342"/>
+          <path d="M78 126 h44 v34 a22 22 0 0 1 -44 0 Z" fill="#2D5016" opacity="0.85"/>
+        </svg>
+        <h2>Your cart is feeling a little empty</h2>
+        <p>Fill it with greenery! Browse our hand-picked collection of indoor plants.</p>
+        <a href="shop.html" class="btn btn-primary">🌿 Shop Plants</a>
+      </div>
+
+      <!-- ── CART LAYOUT ────────────────────────────────────── -->
+      <div class="cart-layout" id="cartLayout">
+        <div class="cart-list" id="cartItems"><!-- rendered by cart.js --></div>
+
+        <aside class="cart-summary">
+          <h3>Order Summary</h3>
+          <div class="sum-row"><span>Subtotal</span><span id="sumSubtotal">$0.00</span></div>
+          <div class="sum-row" id="sumDiscountRow" style="display:none"><span>Discount</span><span id="sumDiscount">-$0.00</span></div>
+          <div class="sum-row"><span>Shipping</span><span id="sumShipping">FREE</span></div>
+          <div class="free-ship-note" id="freeShipNote">You're almost there — orders over <b>$50</b> ship FREE! 🌱</div>
+          <div class="sum-row total"><span>Total</span><span class="val" id="sumTotal">$0.00</span></div>
+
+          <div class="promo-field">
+            <input type="text" id="promoCode" placeholder="Promo code (try SAVE10)">
+            <button class="btn btn-secondary btn-sm" id="promoApply">Apply</button>
+          </div>
+          <p class="form-note" id="promoNote" style="font-size:.8rem;color:var(--text-soft)"></p>
+
+          <button class="btn btn-primary btn-block" id="checkoutBtn">Proceed to Checkout →</button>
+          <div class="form-success" id="orderSuccess" style="margin-top:1rem">
+            <div style="font-size:2rem">🎉</div>
+            Order <strong></strong> placed successfully!<br>
+            <small>Confirmation sent to your email.</small>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- ── RECOMMENDED ──────────────────────────────────────── -->
+    <section class="section recommended hidden" style="padding-top:1rem">
+      <div class="container">
+        <div class="section-head" style="text-align:left">
+          <span class="section-tag">you might also love</span>
+          <h2 class="section-title" style="font-size:1.7rem">Complete Your Jungle</h2>
+        </div>
+        <div class="related-scroll" id="recommended"></div>
+      </div>
+    </section>
+
+    <!-- ── RECENTLY VIEWED ──────────────────────────────────── -->
+    <section class="section recent-strip hidden" style="padding-top:0">
+      <div class="container">
+        <div class="section-head" style="text-align:left">
+          <h2 class="section-title" style="font-size:1.7rem">Recently Viewed</h2>
+        </div>
+        <div class="related-scroll" id="recentlyViewed"></div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ── FOOTER ─────────────────────────────────────────────── -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-about">
+          <a href="index.html" class="brand">
+            <span class="brand-leaf"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M6.05 8.05c-2.73 2.73-2.73 7.15 0 9.88C7.42 19.3 9.21 20 11 20s3.58-.7 4.95-2.07C19.43 14.47 20 4 20 4S9.53 4.57 6.05 8.05z"/></svg></span>
+            <span class="brand-name">BOTANICA<span class="brand-tag">indoor plant shop</span></span>
+          </a>
+          <p>Bringing the calm of the forest into your home — one happy, healthy plant at a time.</p>
+          <div class="footer-social">
+            <a href="#" aria-label="Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg></a>
+            <a href="#" aria-label="Facebook"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M14 9h3l-.4 3H14v9h-3v-9H8V9h3V7.5C11 5.6 12.1 4 14.9 4H17v3h-1.8c-.8 0-1.2.3-1.2 1.2V9z"/></svg></a>
+            <a href="#" aria-label="Twitter / X"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M18.9 3H22l-6.8 7.8L23 21h-6.2l-4.9-6.4L6.3 21H3.2l7.3-8.3L2 3h6.4l4.4 5.8L18.9 3zm-1.1 16.2h1.7L7.8 4.7H6l11.8 14.5z"/></svg></a>
+            <a href="#" aria-label="YouTube"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M23 12s0-3.3-.4-4.9c-.2-.8-.9-1.5-1.7-1.7C19.4 5 12 5 12 5s-7.4 0-8.9.4c-.8.2-1.5.9-1.7 1.7C1 8.7 1 12 1 12s0 3.3.4 4.9c.2.8.9 1.5 1.7 1.7 1.5.4 8.9.4 8.9.4s7.4 0 8.9-.4c-.8-.2 1.5-.9 1.7-1.7.4-1.6.4-4.9.4-4.9zM9.8 15.3V8.7L15.5 12l-5.7 3.3z"/></svg></a>
+          </div>
+        </div>
+        <div class="footer-col">
+          <h4>Quick Links</h4>
+          <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="shop.html">Shop All Plants</a></li>
+            <li><a href="about.html">Our Story</a></li>
+            <li><a href="contact.html">Contact Us</a></li>
+            <li><a href="cart.html">My Cart</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Care Guides</h4>
+          <ul>
+            <li><a href="shop.html?care_level=beginner">Beginner Plants</a></li>
+            <li><a href="shop.html?light_requirement=low-light">Low-Light Plants</a></li>
+            <li><a href="shop.html?pet_friendly=true">Pet-Friendly Plants</a></li>
+            <li><a href="shop.html?category=air-purifying">Air Purifying</a></li>
+            <li><a href="shop.html?category=herb">Kitchen Herbs</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Get In Touch</h4>
+          <ul class="footer-contact">
+            <li>📍 12 Garden Lane, Bhubaneswar, Odisha 751001</li>
+            <li>📞 +91 98765 43210</li>
+            <li>✉️ hello@botanica.shop</li>
+            <li>🕘 Mon–Sat · 9am – 7pm</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+    <div class="copyright">
+      <div class="container">© <span id="year">2026</span> BOTANICA <span class="leaf">🌿</span> All rights reserved. Crafted with love &amp; loam.</div>
+    </div>
+  </footer>
+
+  <!-- ── CART DRAWER ────────────────────────────────────────── -->
+  <div class="cart-overlay" id="cartOverlay"></div>
+  <aside class="cart-drawer" id="cartDrawer" aria-label="Shopping cart">
+    <div class="drawer-head">
+      <h3>🛒 Your Cart</h3>
+      <button class="drawer-close" id="drawerClose" aria-label="Close cart">✕</button>
+    </div>
+    <div class="drawer-items" id="drawerItems"></div>
+    <div class="drawer-foot" id="drawerFoot"></div>
+  </aside>
+
+  <!-- ── CHECKOUT MODAL ─────────────────────────────────────── -->
+  <div class="modal-overlay" id="checkoutModal">
+    <div class="modal">
+      <button class="modal-close" id="coClose" aria-label="Close">✕</button>
+      <div class="modal-info" style="padding:2.2rem">
+        <h3 style="margin-bottom:1.2rem">🚚 Delivery Details</h3>
+        <form id="coForm" novalidate>
+          <div class="form-row">
+            <div class="form-group"><label>Full name *</label><input class="form-input" id="coName" placeholder="Jane Doe"></div>
+            <div class="form-group"><label>Phone *</label><input class="form-input" id="coPhone" placeholder="+91 98765 43210"></div>
+          </div>
+          <div class="form-group"><label>Email *</label><input class="form-input" id="coEmail" type="email" placeholder="jane@example.com"></div>
+          <div class="form-group"><label>Address *</label><input class="form-input" id="coAddr" placeholder="Flat / house, street"></div>
+          <div class="form-row">
+            <div class="form-group"><label>City *</label><input class="form-input" id="coCity" placeholder="Bhubaneswar"></div>
+            <div class="form-group"><label>State *</label><input class="form-input" id="coState" placeholder="Odisha"></div>
+          </div>
+          <div class="form-group"><label>ZIP / PIN *</label><input class="form-input" id="coZip" placeholder="751001"></div>
+          <button type="submit" class="btn btn-primary btn-block" id="coSubmit">Place Order</button>
+          <p style="font-size:.78rem;color:var(--text-soft);text-align:center;margin-top:.6rem">Demo checkout — no real payment is processed.</p>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── MOBILE BOTTOM NAV ──────────────────────────────────── -->
+  <nav class="bottom-nav" aria-label="Mobile navigation">
+    <a href="index.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 11l9-8 9 8"/><path d="M5 10v10h5v-6h4v6h5V10"/></svg>Home</a>
+    <a href="shop.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>Shop</a>
+    <a href="#" id="wishlistBtn2"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.6l-1-1a5.5 5.5 0 0 0-7.8 7.8l1 1L12 21.2l7.8-7.8 1-1a5.5 5.5 0 0 0 0-7.8z"/></svg>Wishlist</a>
+    <a href="#" id="cartOpen2" class="active"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><path d="M3 6h18"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>Cart</a>
+    <a href="contact.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 2 .7 2.9a2 2 0 0 1-.4 2.1L8.1 10a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.9.6 2.9.7a2 2 0 0 1 1.6 1.9z"/></svg>Contact</a>
+  </nav>
+
+  <script src="js/main.js"></script>
+  <script src="js/animations.js"></script>
+  <script src="js/scroll-effects.js"></script>
+  <script src="js/cart.js"></script>
+  <script src="js/auth.js"></script>
+  <script>
+    document.getElementById('cartOpen2').addEventListener('click', function (e) { e.preventDefault(); document.getElementById('cartOpen').click(); });
+    document.getElementById('wishlistBtn2').addEventListener('click', function (e) { e.preventDefault(); document.getElementById('wishlistBtn').click(); });
+  </script>
+</body>
+</html>

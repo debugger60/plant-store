@@ -1,0 +1,40 @@
+{
+  "name": "botanica",
+  "version": "1.0.0",
+  "description": "BOTANICA — a full-stack indoor plant shop. Vanilla HTML/CSS/JS frontend + Node.js/Express backend with a SQLite (better-sqlite3) database and MongoDB-ready schemas.",
+  "main": "backend/server.js",
+  "type": "commonjs",
+  "scripts": {
+    "start": "node backend/server.js",
+    "dev": "nodemon backend/server.js",
+    "seed": "node backend/database.js --reseed",
+    "db:reset": "node backend/database.js --reseed"
+  },
+  "keywords": [
+    "plants",
+    "indoor-plants",
+    "ecommerce",
+    "shop",
+    "express",
+    "sqlite",
+    "botanica"
+  ],
+  "author": "BOTANICA",
+  "license": "MIT",
+  "dependencies": {
+    "bcryptjs": "^2.4.3",
+    "better-sqlite3": "^12.2.0",
+    "cors": "^2.8.5",
+    "dotenv": "^16.4.5",
+    "express": "^4.19.2",
+    "express-session": "^1.18.0",
+    "joi": "^17.13.3",
+    "mongoose": "^7.8.0"
+  },
+  "devDependencies": {
+    "nodemon": "^3.1.0"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}
